@@ -12,6 +12,11 @@ class TarefaCriacao(BaseModel):
     titulo: str
 
 
+class TarefaAtualizacao(BaseModel):
+    titulo: str
+    concluida: bool
+
+
 class Tarefa(BaseModel):
     id: int
     titulo: str
@@ -49,3 +54,11 @@ async def listar_tarefas() -> list[Tarefa]:
 @app.get("/tarefas/{id}")
 async def obter_tarefa(id: int) -> Tarefa:
     return buscar_ou_404(id)
+
+
+@app.put("/tarefas/{id}")
+async def atualizar_tarefa(id: int, dados: TarefaAtualizacao) -> Tarefa:
+    tarefa = buscar_ou_404(id)
+    tarefa.titulo = dados.titulo
+    tarefa.concluida = dados.concluida
+    return tarefa
