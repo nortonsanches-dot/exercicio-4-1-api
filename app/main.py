@@ -2,7 +2,7 @@
 
 from itertools import count
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 app = FastAPI(title="API de Tarefas")
@@ -33,3 +33,19 @@ async def criar_tarefa(dados: TarefaCriacao) -> Tarefa:
     tarefa = Tarefa(id=next(proximo_id), titulo=dados.titulo, concluida=False)
     tarefas[tarefa.id] = tarefa
     return tarefa
+
+
+def buscar_ou_404(tarefa_id: int) -> Tarefa:
+    if tarefa_id not in tarefas:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    return tarefas[tarefa_id]
+
+
+@app.get("/tarefas")
+async def listar_tarefas() -> list[Tarefa]:
+    return list(tarefas.values())
+
+
+@app.get("/tarefas/{id}")
+async def obter_tarefa(id: int) -> Tarefa:
+    return buscar_ou_404(id)
