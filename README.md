@@ -1,6 +1,6 @@
 # Exercício 4.1 — API REST de uma aplicação de TODO list (POST/GET/PUT)
 
-**Aluno:** _Seu Nome Completo Aqui_
+**Aluno:** Norton Ferraz Sanches
 **Disciplina:** IDP-TD 2026
 **Framework usado:** FastAPI + Uvicorn
 
